@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz de Inequações</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      padding: 20px;
+      color: #333;
+      margin-bottom: 60px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .question {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .question h3 {
+      margin-bottom: 10px;
+    }
+    .options label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #007BFF;
+      color: white;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .correct {
+      color: green;
+    }
+    .incorrect {
+      color: red;
+    }
+    .img-question {
+      display: block;
+      margin: 10px auto;
+      max-width: 250px;
+    }
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quiz de Inequações</h1>
+
+  <div id="quiz"></div>
+
+  <footer>
+    Desenvolvido por: Prof. Jonas Cavalcante — Clube NumUP
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        text: "1 — Encontre o conjunto solução da inequação: 15 + 7x ≥ 2x – 60",
+        options: ["x ≥ -12", "x ≥ -15", "x ≥ -18", "x ≥ -20"],
+        answer: 1
+      },
+      {
+        text: "2 — Observe a balança e escolha a inequação que representa corretamente a situação:",
+        img: "1.png",
+        options: ["2x + 5 ≥ 3x + 1", "x + 20 ≥ 4x – 5", "3x + 10 ≥ x + 50", "2x + 10 ≥ x + 30"],
+        answer: 2
+      },
+      {
+        text: "3 — O quádruplo de um número acrescido de 6 unidades é maior que seu dobro subtraído de 9. Esse número é:",
+        options: ["x > 5", "x > 3", "x > 9", "x > -7,5"],
+        answer: 3
+      },
+      {
+        text: "4 — O custo, em reais, para fabricar p peças é dado por C = 200 + 3p. O preço de venda de cada peça é 18 reais. Quantas peças deverão ser produzidas para que a empresa tenha lucro?",
+        options: ["14 peças", "10 peças", "20 peças", "12 peças"],
+        answer: 0
+      },
+      {
+        text: "5 — Das inequações abaixo, a única que admite o número 4 como solução é:",
+        options: ["2x + 3 < 5", "x - 2 ≥ 1", "3x - 10 < 0", "5x + 1 < 10"],
+        answer: 1
+      },
+      {
+        text: "6 — Resolva a inequação: 3x + 19 < 40",
+        options: ["x ≤ 9", "x ≤ 5", "x ≤ 6", "x ≤ 7"],
+        answer: 3
+      },
+      {
+        text: "7 — A soma da terça parte de um número x com o seu triplo resulta em um número maior que 10. Esse número pode ser:",
+        options: ["4", "2", "3", "5"],
+        answer: 0
+      },
+      {
+        text: "8 — O menor número inteiro k que satisfaz: –14 – 4(2k − 1) < 3(2k − 1) é:",
+        options: ["1", "2", "0", "3"],
+        answer: 2
+      },
+      {
+        text: "9 — Resolva a inequação: 2(a – 1) + 4(1 – a) ≤ 12",
+        options: ["a ≥ -5", "a ≤ 5", "a ≥ -3", "a ≥ 0"],
+        answer: 0
+      },
+      {
+        text: "10 — Resolva a inequação: 5(2x + 1) + 3(4 – 2x) ≤ 9",
+        options: ["x ≤ -1", "x ≤ 0", "x ≤ -2", "x ≤ 1"],
+        answer: 2
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz");
+
+    questions.forEach((q, index) => {
+      const div = document.createElement("div");
+      div.className = "question";
+
+      const title = document.createElement("h3");
+      title.innerText = q.text;
+      div.appendChild(title);
+
+      if (q.img) {
+        const img = document.createElement("img");
+        img.src = q.img;
+        img.alt = "Imagem da questão";
+        img.className = "img-question";
+        div.appendChild(img);
+      }
+
+      const optionsDiv = document.createElement("div");
+      optionsDiv.className = "options";
+
+      q.options.forEach((opt, i) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "q" + index;
+        input.value = i;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(" " + opt));
+        optionsDiv.appendChild(label);
+      });
+
+      div.appendChild(optionsDiv);
+
+      const btn = document.createElement("button");
+      btn.innerText = "Verificar";
+      btn.onclick = () => {
+        const selected = div.querySelector("input[name=q" + index + "]:checked");
+        const result = div.querySelector(".result") || document.createElement("div");
+        result.className = "result";
+        if (selected) {
+          if (parseInt(selected.value) === q.answer) {
+            result.innerHTML = "<span class='correct'>✔ Correto!</span>";
+          } else {
+            result.innerHTML = "<span class='incorrect'>✘ Incorreto.</span> Resposta correta: " + q.options[q.answer];
+          }
+        } else {
+          result.innerHTML = "<span class='incorrect'>Selecione uma opção.</span>";
+        }
+        div.appendChild(result);
+      };
+
+      div.appendChild(btn);
+      quizContainer.appendChild(div);
+    });
+  </script>
+</body>
+</html>
